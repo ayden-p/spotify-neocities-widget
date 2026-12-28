@@ -18,6 +18,10 @@ router.get('/', (req, response) => {
     };
 
     request.post(authOptions, function(error, res) {
+        if (error || res.statusCode !== 200) {
+        return response.status(502).json({ step: 'token', error: error ? error.message : res.body });
+    }
+
     var header = { 'Authorization': 'Bearer ' + (JSON.parse(res.body)).access_token };
     var song_name, artist, song_url;
 
@@ -25,6 +29,9 @@ router.get('/', (req, response) => {
     if((res.statusCode  ==  204) || JSON.parse(body).currently_playing_type != "track") {
         // you are not currently listening to Spotify, use recently played instead
         request({ url:"https://api.spotify.com/v1/me/player/recently-played?type=track&limit=1", headers: header }, function(error, res, body) {
+              if (error || res.statusCode !== 200) {
+                return response.status(502).json({ step: 'recently played', error: error ? error.message : body });
+            }
             var body_text = JSON.parse(body);
             var track = body_text.items[0].track;
             song_name = track.name;
