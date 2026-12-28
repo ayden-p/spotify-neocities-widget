@@ -5,6 +5,7 @@ const app = express();
 const router = express.Router();
 
 router.get('/', (req, response) => {
+    response.set('Access-Control-Allow-Origin', 'https://aydizzle.neocities.org/');
     const request = require('request');
     const client_id = process.env.CLIENT_ID;
     const client_secret = process.env.CLIENT_SECRET;
