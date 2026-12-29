@@ -38,7 +38,7 @@ router.get('/', (req, response) => {
             song_name = track.name;
             artist = track.artists[0].name;
             song_url = track.external_urls.spotify;
-            response.json({"song_name": song_name, "artist": artist, "song_url": song_url});
+            response.json({"song_name": song_name, "artist": artist, "song_url": song_url, "album_cover": track.album.images[1]?.url});
         });
     } 
     else {
@@ -46,7 +46,7 @@ router.get('/', (req, response) => {
             song_name = body_text.item.name;
             artist = body_text.item.artists[0].name;
             song_url = body_text.item.external_urls.spotify;
-            response.json({"song_name": song_name, "artist": artist, "song_url": song_url});
+            response.json({"song_name": song_name, "artist": artist, "song_url": song_url, "album_cover": body_text.item.album.images[1]?.url});
             }
         });
     });
